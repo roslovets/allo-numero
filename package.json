@@ -1,0 +1,47 @@
+{
+  "name": "allo-numero",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Allô Numéro — увлекательный тренажёр произношения французского номера телефона.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "format": "prettier --write \"src/**/*.{ts,svelte,css}\" \"scripts/**/*.{ts,mjs}\" \"*.{ts,js,json,md,html}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,svelte,css}\" \"scripts/**/*.{ts,mjs}\" \"*.{ts,js,json,md,html}\"",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "gen:audio": "bun run scripts/generate-audio.ts",
+    "audio:check": "bun run scripts/check-audio.mjs",
+    "audit": "bun audit"
+  },
+  "dependencies": {
+    "canvas-confetti": "^1.9.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@fontsource-variable/bricolage-grotesque": "^5.2.10",
+    "@fontsource-variable/hanken-grotesk": "^5.2.8",
+    "@fontsource-variable/jetbrains-mono": "^5.2.8",
+    "@sveltejs/vite-plugin-svelte": "^7.0.0",
+    "@tailwindcss/vite": "^4.0.0",
+    "@tsconfig/svelte": "^5.0.0",
+    "@types/canvas-confetti": "^1.9.0",
+    "daisyui": "^5.0.0",
+    "eslint": "^10.0.0",
+    "eslint-config-prettier": "^10.0.0",
+    "eslint-plugin-svelte": "^3.0.0",
+    "globals": "^17.0.0",
+    "prettier": "^3.0.0",
+    "prettier-plugin-svelte": "^4.0.0",
+    "svelte": "^5.0.0",
+    "svelte-check": "^4.0.0",
+    "svelte-eslint-parser": "^1.0.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^6.0.0",
+    "typescript-eslint": "^8.0.0",
+    "vite": "^8.0.0",
+    "vite-plugin-pwa": "^1.3.0"
+  }
+}

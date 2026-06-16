@@ -1,0 +1,10 @@
+# Bun configuration.
+# Supply-chain protection: only install package versions published at least 5 days
+# ago, so a freshly compromised release can't be pulled in (attacks via just-published
+# npm versions). Applies to bun add / bun update / bun install.
+[install]
+# 5 days = 5 * 24 * 3600 = 432000 seconds.
+minimumReleaseAge = 432000
+
+# Narrow exceptions (trusted packages that bypass the cooldown), if ever needed:
+# minimumReleaseAgeExcludes = []

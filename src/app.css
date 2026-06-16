@@ -1,0 +1,113 @@
+@import 'tailwindcss';
+
+/* DaisyUI v5 — disable the built-in themes and define our own: French tricolore
+   (bleu-blanc-rouge) — crisp cool-white background, France blue, red accent, and a
+   thin gold for elegance. */
+@plugin "daisyui" {
+  themes: false;
+}
+
+@plugin "daisyui/theme" {
+  name: 'tricolore';
+  default: true;
+  color-scheme: light;
+
+  --color-base-100: #f7f8fc;
+  --color-base-200: #eceef6;
+  --color-base-300: #d6dbeb;
+  --color-base-content: #14143c;
+
+  --color-primary: #0055a4;
+  --color-primary-content: #ffffff;
+  --color-secondary: #9a6a12;
+  --color-secondary-content: #ffffff;
+  --color-accent: #ef4135;
+  --color-accent-content: #ffffff;
+  --color-neutral: #14143c;
+  --color-neutral-content: #f7f8fc;
+
+  --color-info: #2f6fbf;
+  --color-info-content: #ffffff;
+  --color-success: #2f8f5a;
+  --color-success-content: #ffffff;
+  --color-warning: #d9a21f;
+  --color-warning-content: #14143c;
+  --color-error: #d23b2e;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 1rem;
+  --radius-field: 0.625rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1.5px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: 'tricolore-dark';
+  prefersdark: true;
+  color-scheme: dark;
+
+  --color-base-100: #0c1640;
+  --color-base-200: #081031;
+  --color-base-300: #1c2b63;
+  --color-base-content: #eef1fb;
+
+  --color-primary: #5b8def;
+  --color-primary-content: #081031;
+  --color-secondary: #e8b84b;
+  --color-secondary-content: #081031;
+  --color-accent: #ff5a4d;
+  --color-accent-content: #081031;
+  --color-neutral: #eef1fb;
+  --color-neutral-content: #0c1640;
+
+  --color-info: #5b8def;
+  --color-info-content: #081031;
+  --color-success: #4fbf7a;
+  --color-success-content: #081031;
+  --color-warning: #e8b84b;
+  --color-warning-content: #081031;
+  --color-error: #ff6b5e;
+  --color-error-content: #081031;
+
+  --radius-selector: 1rem;
+  --radius-field: 0.625rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1.5px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* Distinctive fonts — deliberately NOT Inter/Roboto. */
+@theme {
+  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: var(--color-base-100);
+    color: var(--color-base-content);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* Utility: render the number in a monospace font with tabular figures. */
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
