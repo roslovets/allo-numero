@@ -68,7 +68,7 @@ src/
     stores/
       state.svelte.ts       # runes state + localStorage persistence: number, settings, light stats, current mode
     components/             # Setup, Home, NumberDisplay
-  modes/                    # Shadow, Coach, Quiz, Sprint (Sprint = number trainer: digits / 0–99 / 70–99)
+  modes/                    # Coach, Quiz, Dictation, Sprint (Sprint = number trainer: digits / 0–99 / 70–99)
 public/audio/               # bundled clips (committed): p00..p99.mp3 (pairs), d0..d9.mp3 (digits)
 scripts/
   generate-audio.ts         # Google TTS → public/audio/*.mp3 (idempotent)

@@ -5,8 +5,6 @@
 
 /** Default silence between clips at normal pace (ms). */
 export const PACE_NORMAL_MS = 360;
-/** Slower pace — longer gaps so each pair is easy to repeat. */
-export const PACE_SLOW_MS = 720;
 
 export interface PlayOptions {
   /** Gap between consecutive clips, in ms. */

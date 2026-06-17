@@ -2,9 +2,9 @@
   import { store, type View } from './lib/stores/state.svelte';
   import Setup from './lib/components/Setup.svelte';
   import Home from './lib/components/Home.svelte';
-  import Shadow from './modes/Shadow.svelte';
   import Coach from './modes/Coach.svelte';
   import Quiz from './modes/Quiz.svelte';
+  import Dictation from './modes/Dictation.svelte';
   import Sprint from './modes/Sprint.svelte';
 
   const LIGHT = 'tricolore';
@@ -41,9 +41,9 @@
   const titles: Record<View, string> = {
     setup: '',
     home: '',
-    shadow: 'Слушай и повторяй',
     coach: 'Тренер с подсказками',
     quiz: 'Викторина на слух',
+    dictation: 'Диктант номера',
     sprint: 'Тренажёр чисел',
   };
 
@@ -58,12 +58,12 @@
           <button
             class="btn btn-ghost btn-sm btn-circle"
             aria-label="Назад"
-            onclick={() => store.go('home')}>←</button
+            onclick={() => store.back('home')}>←</button
           >
         {/if}
         <button
           class="font-display flex items-baseline gap-1.5 text-lg font-extrabold"
-          onclick={() => store.go(store.hasPhone ? 'home' : 'setup')}
+          onclick={() => store.go(store.hasPhone ? 'home' : 'setup', { replace: true })}
         >
           <span class="text-accent">Allô</span><span>Numéro</span>
           <span class="text-base-content/40 text-base">🇫🇷</span>
@@ -92,12 +92,12 @@
       <Setup />
     {:else if store.view === 'home'}
       <Home />
-    {:else if store.view === 'shadow'}
-      <Shadow />
     {:else if store.view === 'coach'}
       <Coach />
     {:else if store.view === 'quiz'}
       <Quiz />
+    {:else if store.view === 'dictation'}
+      <Dictation />
     {:else if store.view === 'sprint'}
       <Sprint />
     {/if}

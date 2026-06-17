@@ -2,13 +2,12 @@
   import { onDestroy } from 'svelte';
 
   import { tokenize } from '../core/phone';
-  import { audio, PACE_NORMAL_MS, PACE_SLOW_MS } from '../core/audio';
+  import { audio, PACE_NORMAL_MS } from '../core/audio';
   import { store, type View } from '../stores/state.svelte';
   import NumberDisplay from './NumberDisplay.svelte';
 
   let activeIndex = $state<number | null>(null);
   let playing = $state(false);
-  let playCount = $state(0);
 
   let tokens = $derived(tokenize(store.phone, store.style));
 
@@ -24,13 +23,10 @@
       activeIndex = null;
       return;
     }
-    // Like Google Translate: every second consecutive press plays slower.
-    const slow = playCount % 2 === 1;
-    playCount += 1;
     playing = true;
     await audio.playSequence(
       tokens.map((t) => t.clip),
-      { gapMs: slow ? PACE_SLOW_MS : PACE_NORMAL_MS, onClipStart: (i) => (activeIndex = i) },
+      { gapMs: PACE_NORMAL_MS, onClipStart: (i) => (activeIndex = i) },
     );
     playing = false;
     activeIndex = null;
@@ -47,12 +43,6 @@
 
   const tiles: Tile[] = [
     {
-      view: 'shadow',
-      emoji: '🎧',
-      title: 'Слушай и повторяй',
-      desc: 'Эталон в наушники — повторяй вслух',
-    },
-    {
       view: 'coach',
       emoji: '🧩',
       title: 'Тренер с подсказками',
@@ -65,6 +55,12 @@
       desc: 'Угадай цифры на слух, набирай серии',
     },
     {
+      view: 'dictation',
+      emoji: '☎️',
+      title: 'Диктант номера',
+      desc: 'Случайный номер на слух — набери 10 цифр',
+    },
+    {
       view: 'sprint',
       emoji: '🔢',
       title: 'Тренажёр чисел',
@@ -72,7 +68,7 @@
     },
   ];
 
-  function fmtSprint(ms: number | null): string {
+  function fmtMs(ms: number | null): string {
     if (ms === null) return '—';
     return `${(ms / 1000).toFixed(1)} с`;
   }
@@ -128,8 +124,6 @@
           </button>
         </div>
       </div>
-
-      <p class="text-base-content/45 text-xs">🐢 Нажми «Послушать» ещё раз — повторит медленнее</p>
     </div>
   </section>
 
@@ -154,6 +148,7 @@
 
   <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 px-1 text-sm">
     <span class="text-base-content/70">🏆 Лучшая серия: <b>{store.quizBest}</b></span>
-    <span class="text-base-content/70">⚡ Спринт: <b>{fmtSprint(store.sprintBestMs)}</b></span>
+    <span class="text-base-content/70">☎️ Диктант: <b>{fmtMs(store.dictationBestMs)}</b></span>
+    <span class="text-base-content/70">⚡ Спринт: <b>{fmtMs(store.sprintBestMs)}</b></span>
   </div>
 </div>
